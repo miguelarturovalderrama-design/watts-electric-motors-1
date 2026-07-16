@@ -10,7 +10,7 @@ const PORT = 3000;
 
 app.use(express.json());
 
-// Initialize Gemini client (lazy validation of API key)
+// Inicialización del cliente de Gemini
 const getGeminiClient = () => {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -26,7 +26,7 @@ const getGeminiClient = () => {
   });
 };
 
-// API Route for Watts AI Assistant
+// Ruta API para el Asistente IA de Watts
 app.post("/api/ai/advisor", async (req, res) => {
   try {
     const { messages } = req.body;
@@ -36,7 +36,6 @@ app.post("/api/ai/advisor", async (req, res) => {
 
     const client = getGeminiClient();
 
-    // Format messages into chat format
     const formattedHistory = messages.map((m: any) => {
       return `${m.role === "user" ? "Client" : "Watts Advisor"}: ${m.content}`;
     }).join("\n");
@@ -69,7 +68,7 @@ Keep your answers structured, highly readable, using bullet points where appropr
   }
 });
 
-// Contact endpoint
+// Ruta API de contacto
 app.post("/api/contact", (req, res) => {
   const { name, email, phone, vehicleType, message } = req.body;
   console.log(`[CONTACT RECEIVED] From: ${name}, Email: ${email}, Phone: ${phone}, Vehicle Type: ${vehicleType}, Message: ${message}`);
@@ -79,7 +78,7 @@ app.post("/api/contact", (req, res) => {
   });
 });
 
-// Vite middleware for development (only when NOT on Vercel)
+// Carga de Vite únicamente en desarrollo local (fuera de Vercel)
 if (!process.env.VERCEL) {
   if (process.env.NODE_ENV !== "production") {
     import("vite").then(({ createServer: createViteServer }) => {
@@ -99,7 +98,7 @@ if (!process.env.VERCEL) {
   }
 }
 
-// Start listener if NOT on Vercel (e.g. locally or in a normal container environment)
+// Iniciar el puerto solo si no estamos en Vercel (Serverless maneja esto solo)
 if (!process.env.VERCEL) {
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on http://localhost:${PORT}`);
