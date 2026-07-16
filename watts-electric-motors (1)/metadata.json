@@ -1,0 +1,8 @@
+{
+  "name": "Watts Electric Motors",
+  "description": "Premium commercial landing page for Watts Electric Motors, featuring interactive electric motor physics models, dynamic specs, and an AI-powered diagnostic and troubleshooting assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
